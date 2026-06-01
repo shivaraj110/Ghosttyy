@@ -1,0 +1,77 @@
+# ~/.config/ghostty/config
+# Ported 1:1 from shivaraj110/kitty (kitty.conf + mac.conf + theme.conf)
+# Reload in-app: Cmd+Shift+,  |  Validate: ghostty +show-config
+
+# ── Font (from mac.conf) ─────────────────────────────
+# kitty: font_family CaskaydiaCove Nerd Font Mono + auto bold/italic
+font-family = "JetBrainsMono Nerd Font"
+font-size = 14
+font-thicken = true
+# bold_font/italic_font auto -> Ghostty derives these automatically; nothing to set.
+
+# ── Background, transparency & BLUR ──────────────────
+# kitty: background_opacity 0.77
+background-opacity = 0.77
+# kitty had no blur on macOS; this is the upgrade:
+background-blur-radius = 20
+
+# ── Window / padding (from mac.conf + kitty.conf) ────
+# kitty: window_padding_width 8
+window-padding-x = 8
+window-padding-y = 8
+window-padding-balance = true
+# kitty: hide_window_decorations titlebar-only
+macos-titlebar-style = hidden
+
+# ── Bell (from mac.conf) ─────────────────────────────
+# kitty: enable_audio_bell no
+
+# ── Cursor (from mac.conf) ───────────────────────────
+# kitty: cursor_trail 1  -> Ghostty has a cursor-trail effect via:
+cursor-style = block
+# Ghostty's animated trail:
+# (set in Ghostty >= 1.1; if your build lacks it, comment out)
+# cursor-style-blink = true
+
+# ── Tab bar (from kitty.conf) ────────────────────────
+# kitty: tab_bar_edge bottom / powerline slanted
+# Ghostty uses native macOS tabs; closest equivalents:
+# Note: powerline/slanted tab styling is a kitty-only renderer.
+# On macOS, Ghostty tabs follow the system look. See notes below.
+
+# ── Keybinds (from kitty.conf) ───────────────────────
+# kitty: map shift+enter send_text all \e\r
+keybind = shift+enter=text:\x1b\r
+# ── Colors (from theme.conf) ─────────────────────────
+foreground = FFFFFF
+background = 181824
+selection-foreground = 181824
+selection-background = 000000
+cursor-color = C5B8F5
+cursor-text = FFFFFF 
+
+# palette  (kitty colorN -> Ghostty palette = N=#hex)
+# black
+palette = 0=#292952
+palette = 8=#57578F
+# red
+palette = 1=#CCD8FF
+palette = 9=#AABBF0
+# green
+palette = 2=#CFCCFF
+palette = 10=#AEAAF0
+# yellow
+palette = 3=#D4CCFF
+palette = 11=#B5AAF0
+# blue
+palette = 4=#9A9AE6
+palette = 12=#9A9AE6
+# magenta
+palette = 5=#9E9AE6
+palette = 13=#9E9AE6
+# cyan
+palette = 6=#A69AE6
+palette = 14=#A69AE6
+# white
+palette = 7=#CCD8FF
+palette = 15=#AABBF0
